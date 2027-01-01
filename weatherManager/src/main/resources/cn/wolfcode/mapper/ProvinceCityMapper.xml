@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="cn.wolfcode.mapper.ProvinceCityMapper">
+    <!-- 自定义映射规则 -->
+    <resultMap id="basResultMap" type="cn.wolfcode.domain.ProvinceCity">
+        <id column="id" property="id"/>
+        <result column="city_name" property="cityName"/>
+        <result column="city_id" property="cityId"/>
+        <result column="parent_id" property="parentId"/>
+    </resultMap>
+
+    <select id="getProvinces" resultMap="basResultMap">
+        select id,city_name,city_id,parent_id from city
+    </select>
+    <!-- 查询所有省份信息 -->
+    <select id="getProvinceList" resultMap="basResultMap">
+        select id,city_name,city_id,parent_id from city where parent_id = 0
+    </select>
+    <!-- 查询省份对应的城市信息列表 -->
+    <select id="getCityList" resultMap="basResultMap">
+        select id,city_name,city_id,parent_id from city where parent_id = #{provinceId}
+    </select>
+</mapper>
